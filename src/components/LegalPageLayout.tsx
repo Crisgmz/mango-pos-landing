@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMeta from "@/components/PageMeta";
 import { legalMeta } from "@/content/legal";
 
 type SectionLink = {
@@ -28,11 +29,14 @@ export default function LegalPageLayout({
   sectionLinks,
   children,
 }: LegalPageLayoutProps) {
+  const { pathname } = useLocation();
+
   return (
     <div className="min-h-screen bg-background">
+      <PageMeta title={`${title} | MangoPOS`} description={description} path={pathname} />
       <Navbar />
 
-      <main className="pt-20">
+      <main id="contenido" className="pt-20">
         <section className="relative overflow-hidden border-b border-border bg-[linear-gradient(180deg,hsl(var(--secondary)/0.55)_0%,hsl(var(--background))_100%)] py-14 md:py-20">
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_left,hsl(var(--success)/0.08),transparent_34%),radial-gradient(circle_at_right,hsl(var(--primary)/0.10),transparent_28%)]" />
 

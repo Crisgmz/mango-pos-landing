@@ -114,9 +114,9 @@ export const plans: Plan[] = [
       "Prioridad en mejoras",
       "Integraciones o adaptaciones a medida",
       "Activación de módulos avanzados según alcance",
-      "Preparación para reportes avanzados",
-      "Preparación para inventario, compras y promociones",
-      "Preparación para fidelización, créditos y gift cards",
+      "Reportes avanzados según alcance",
+      "Inventario, compras y promociones según alcance",
+      "Fidelización y créditos según alcance",
     ],
   },
 ];
@@ -158,6 +158,21 @@ export const comparisonSections: ComparisonSection[] = [
 ];
 
 export const faqItems = [
+  {
+    question: "¿MangoPOS funciona sin internet?",
+    answer:
+      "Sí. Cada caja guarda todo en el equipo y sigue vendiendo, cobrando, imprimiendo y cerrando turno sin conexión. Las cajas del mismo local se comunican por la red del local, y cuando vuelve el internet todo se sincroniza solo con la nube.",
+  },
+  {
+    question: "¿Puedo emitir facturas electrónicas (e-CF)?",
+    answer:
+      "Sí. MangoPOS emite facturas de consumo (E32) y de crédito fiscal (E31) a través de Alanube, con números e-NCF reservados por caja. Si no hay internet, la venta sale igual y el comprobante se envía al volver la conexión. Tu negocio debe estar autorizado como emisor electrónico por la DGII.",
+  },
+  {
+    question: "¿En qué equipos funciona?",
+    answer:
+      "La caja funciona en computadoras con Windows y en equipos Android, con impresoras térmicas por red, USB o Bluetooth. El panel del dueño se abre desde cualquier navegador y la app del dueño desde el teléfono.",
+  },
   {
     question: "¿Cómo funciona la activación de MangoPOS?",
     answer:

@@ -1,18 +1,12 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import SectionLabel from "@/components/SectionLabel";
 import { appUrl, primaryLinks } from "@/content/site";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export default function FinalCTA() {
-  const ref = useScrollReveal();
-
   return (
-    <section id="contacto" className="py-16 md:py-20 bg-secondary" ref={ref}>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <SectionLabel label="Implementación acompañada" variant={0} className="mb-6" />
-
-        <h2 className="text-3xl sm:text-4xl font-heading font-bold text-foreground leading-tight">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="py-16 md:py-20 bg-secondary">
+      <div className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 id="contacto-titulo" className="text-3xl sm:text-4xl font-heading font-bold text-foreground leading-tight">
           <span className="block md:whitespace-nowrap">
             Lleva tu operación a una plataforma más
           </span>

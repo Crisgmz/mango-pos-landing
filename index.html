@@ -1,29 +1,82 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-DO">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mango POS — Sistema POS para restaurantes en RD</title>
-    <meta name="description" content="Gestiona mesas, cocina, inventario, facturación fiscal y reportes desde un solo lugar. Rápido, sencillo y listo para la DGII.">
-    <meta name="author" content="Mango POS" />
-    
-    
-    <meta property="og:type" content="website" />
+    <title>MangoPOS | Sistema POS para restaurantes en RD</title>
+    <meta name="description" content="Punto de venta para restaurantes que sigue vendiendo sin internet, emite facturas electrónicas (e-CF) y conecta caja, cocina, inventario y contabilidad en un solo sistema." />
+    <meta name="author" content="MangoPOS" />
+    <meta name="theme-color" content="#f97316" />
+    <link rel="canonical" href="https://mangopos.do/" />
+
     <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-    <meta property="og:title" content="Mango POS — Sistema POS para restaurantes en RD">
-  <meta name="twitter:title" content="Mango POS — Sistema POS para restaurantes en RD">
-  <meta property="og:description" content="Gestiona mesas, cocina, inventario, facturación fiscal y reportes desde un solo lugar. Rápido, sencillo y listo para la DGII.">
-  <meta name="twitter:description" content="Gestiona mesas, cocina, inventario, facturación fiscal y reportes desde un solo lugar. Rápido, sencillo y listo para la DGII.">
-  <meta property="og:image" content="/assets/favicon/android-chrome-512x512.png">
-  <meta name="twitter:image" content="/assets/favicon/android-chrome-512x512.png">
-  <meta name="twitter:card" content="summary_large_image">
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:site_name" content="MangoPOS" />
+    <meta property="og:url" content="https://mangopos.do/" />
+    <meta property="og:title" content="MangoPOS | Sistema POS para restaurantes en RD" />
+    <meta property="og:description" content="Punto de venta para restaurantes que sigue vendiendo sin internet, emite facturas electrónicas (e-CF) y conecta caja, cocina, inventario y contabilidad en un solo sistema." />
+    <meta property="og:image" content="https://mangopos.do/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Caja de MangoPOS con una mesa y su comanda enviada a cocina" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MangoPOS | Sistema POS para restaurantes en RD" />
+    <meta name="twitter:description" content="Punto de venta para restaurantes que sigue vendiendo sin internet, emite facturas electrónicas (e-CF) y conecta caja, cocina, inventario y contabilidad en un solo sistema." />
+    <meta name="twitter:image" content="https://mangopos.do/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://mangopos.do/#organizacion",
+            "name": "MangoPOS",
+            "legalName": "Mango POS S.R.L.",
+            "url": "https://mangopos.do/",
+            "logo": "https://mangopos.do/logo-512.png",
+            "email": "soporte@mangopos.do",
+            "telephone": "+1-849-267-8985",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Jardines Universitarios II, Villa Olímpica",
+              "addressLocality": "Santiago",
+              "postalCode": "51000",
+              "addressCountry": "DO"
+            },
+            "sameAs": [
+              "https://www.instagram.com/mangopos.do/",
+              "https://www.youtube.com/@MangoPOSdo"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "MangoPOS",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Windows, Android",
+            "description": "Punto de venta para restaurantes con venta sin internet, facturación electrónica e-CF, pantalla de cocina, inventario, compras, nómina y contabilidad.",
+            "inLanguage": "es-DO",
+            "publisher": { "@id": "https://mangopos.do/#organizacion" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "USD",
+              "lowPrice": "49.99",
+              "offerCount": "3"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

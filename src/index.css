@@ -51,16 +51,26 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    text-wrap: balance;
+  }
+  main p,
+  main li {
+    text-wrap: pretty;
   }
 }
 
 @layer utilities {
   .hover-lift {
-    @apply transition-all duration-200;
+    @apply transition-shadow duration-200;
   }
   .hover-lift:hover {
-    transform: translateY(-3px);
     box-shadow: 0 8px 25px -8px hsl(var(--foreground) / 0.1);
+  }
+
+  /* Secciones largas bajo el pliegue: el navegador no las pinta hasta acercarse. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
   }
 
   .legal-content {
@@ -100,20 +110,333 @@
   }
 }
 
+/* Movimiento: todo es opcional. Sin preferencia de "reducir movimiento" se activa; con ella, la página queda quieta y completa. */
+
 @keyframes float-up {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
 }
 
 @keyframes float-down {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 6px; }
 }
 
-.animate-float-up {
-  animation: float-up 3s ease-in-out infinite;
+@keyframes partner-scroll {
+  to { transform: translateX(-50%); }
 }
 
-.animate-float-down {
-  animation: float-down 3.5s ease-in-out infinite;
+@keyframes reveal-in {
+  from { opacity: 0; translate: 0 20px; }
+}
+
+@property --price-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes price-spin {
+  to { --price-angle: 360deg; }
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.partner-marquee-group {
+  display: flex;
+  min-width: 100vw;
+  justify-content: space-around;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.pricing-card-frame {
+  position: relative;
+  border-radius: 24px;
+  padding: 2px;
+}
+
+.pricing-card-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--price-angle), transparent 0deg 125deg, hsl(var(--primary)) 165deg, transparent 195deg 305deg, hsl(var(--success)) 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pricing-card-frame > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lista de preguntas con <details>: se abre con animación donde el navegador lo permite. */
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item .faq-chevron {
+  transition: rotate 200ms ease;
+}
+
+.faq-item[open] .faq-chevron {
+  rotate: 180deg;
+}
+
+/* Ritmo de movimiento de toda la web: arranque rápido y llegada suave. */
+:root {
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Solo el panel del grupo de pestañas que cambia entra en la transición de vista (lo marca switchTab). */
+:root[data-tab-group="negocios"] #negocios .tab-panel,
+:root[data-tab-group="funciones"] #caracteristicas .tab-panel {
+  view-transition-name: tab-panel;
+}
+
+.tile-zoom {
+  transform: scale(var(--zoom, 1));
+}
+
+@keyframes fade-rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes hero-shot-in {
+  from { opacity: 0; translate: 0 40px; scale: 0.98; }
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+@keyframes menu-drop {
+  from { opacity: 0; translate: 0 -8px; }
+}
+
+/* Pestañas: la vieja sale hacia un lado y la nueva entra desde el otro, según la dirección. */
+@keyframes tab-out-left { to { opacity: 0; translate: -12px 0; } }
+@keyframes tab-out-right { to { opacity: 0; translate: 12px 0; } }
+@keyframes tab-in-right { from { opacity: 0; translate: 16px 0; } }
+@keyframes tab-in-left { from { opacity: 0; translate: -16px 0; } }
+
+::view-transition-group(tab-panel) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(tab-panel) {
+  animation: tab-out-left 160ms var(--ease-in-out) both;
+}
+
+::view-transition-new(tab-panel) {
+  animation: tab-in-right 340ms var(--ease-out) 50ms both;
+}
+
+:root[data-tab-direction="back"]::view-transition-old(tab-panel) {
+  animation-name: tab-out-right;
+}
+
+:root[data-tab-direction="back"]::view-transition-new(tab-panel) {
+  animation-name: tab-in-left;
+}
+
+/* Caja de demostración "Sin internet": la venta nueva sale como un ticket y la que se envía parpadea. */
+@keyframes demo-print {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes demo-blink {
+  50% { opacity: 0.45; }
+}
+
+/* Parallax: cada capa se mueve a su propio ritmo con el scroll. */
+@keyframes parallax-drift {
+  from { translate: 0 var(--parallax-distance); }
+  to { translate: 0 calc(var(--parallax-distance) * -1); }
+}
+
+@keyframes hero-bg-drift {
+  to { translate: 0 12%; }
+}
+
+@keyframes hero-shot-rise {
+  to { translate: 0 -48px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Cada página entra con un fundido corto; la barra superior queda fuera y no parpadea. */
+  main#contenido {
+    animation: page-in 280ms var(--ease-out) both;
+  }
+
+  /* Portada: el texto entra por partes y la pantalla de la caja llega después. */
+  .hero-stagger > * {
+    animation: fade-rise 600ms var(--ease-out) backwards;
+  }
+
+  .hero-stagger > :nth-child(2) { animation-delay: 60ms; }
+  .hero-stagger > :nth-child(3) { animation-delay: 120ms; }
+  .hero-stagger > :nth-child(4) { animation-delay: 180ms; }
+  .hero-stagger > :nth-child(5) { animation-delay: 240ms; }
+
+  .hero-shot-in {
+    animation: hero-shot-in 750ms var(--ease-out) 120ms backwards;
+  }
+
+  .menu-drop {
+    animation: menu-drop 180ms var(--ease-out) both;
+  }
+
+  .tile-zoom {
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .group:hover .tile-zoom {
+    transform: scale(calc(var(--zoom, 1) * 1.03));
+  }
+
+  /* Aparición al llegar (la marca startReveal): una sola vez y con tiempo propio, no atada a la rueda del mouse.
+     Solo "backwards" para que, al terminar, no bloquee los efectos de hover de cada tarjeta. */
+  .reveal-ready .reveal:not(.is-visible),
+  .reveal-ready .reveal-stagger:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  .reveal-ready .reveal.is-visible,
+  .reveal-ready .reveal-stagger.is-visible > * {
+    animation: reveal-in 550ms var(--ease-out) backwards;
+  }
+
+  .reveal-ready .reveal-stagger.is-visible > :nth-child(2) { animation-delay: 50ms; }
+  .reveal-ready .reveal-stagger.is-visible > :nth-child(3) { animation-delay: 100ms; }
+  .reveal-ready .reveal-stagger.is-visible > :nth-child(4) { animation-delay: 150ms; }
+  .reveal-ready .reveal-stagger.is-visible > :nth-child(5) { animation-delay: 200ms; }
+  .reveal-ready .reveal-stagger.is-visible > :nth-child(6) { animation-delay: 250ms; }
+  .reveal-ready .reveal-stagger.is-visible > :nth-child(n + 7) { animation-delay: 300ms; }
+
+  .animate-float-up {
+    animation: float-up 3s ease-in-out infinite;
+  }
+
+  .animate-float-down {
+    animation: float-down 3.5s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    transition: box-shadow 250ms var(--ease-out), translate 250ms var(--ease-out);
+  }
+
+  .hover-lift:hover {
+    translate: 0 -3px;
+  }
+
+  .partner-marquee-track {
+    animation: partner-scroll 35s linear infinite;
+  }
+
+  .partner-marquee:hover .partner-marquee-track,
+  .partner-marquee:focus-within .partner-marquee-track,
+  .partner-marquee[data-paused="true"] .partner-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .pricing-card-frame::before {
+    animation: price-spin 7s linear infinite;
+  }
+
+  .demo-sale-new {
+    animation: demo-print 520ms ease-out both;
+  }
+
+  .demo-sending {
+    animation: demo-blink 900ms ease-in-out infinite;
+  }
+
+  /* Parallax atado al scroll, sin JavaScript. */
+  @supports (animation-timeline: view()) {
+    /* Parallax sin JavaScript. Sin soporte o con "reducir movimiento", todo queda quieto. */
+    .parallax {
+      --parallax-distance: 12px;
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .parallax.parallax-soft {
+      --parallax-distance: 6px;
+    }
+
+    .parallax-hero-bg,
+    .parallax-hero-shot {
+      animation: hero-bg-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .parallax-hero-shot {
+      animation-name: hero-shot-rise;
+    }
+
+    @media (min-width: 1024px) {
+      .parallax {
+        --parallax-distance: 24px;
+      }
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .faq-list {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition: content-visibility 250ms allow-discrete, block-size 250ms ease;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* El carrusel de logos pasa a ser una fila que se desplaza a mano. */
+  .partner-marquee {
+    overflow-x: auto;
+  }
+  .partner-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
 }

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageMeta from "@/components/PageMeta";
+import Shot from "@/components/Shot";
 import Footer from "@/components/Footer";
 import FinalCTA from "@/components/FinalCTA";
 import { features, featureGroups } from "@/content/features";
@@ -8,8 +10,13 @@ import { features, featureGroups } from "@/content/features";
 export default function Caracteristicas() {
   return (
     <div className="min-h-screen bg-background">
+      <PageMeta
+        title="Características | MangoPOS"
+        description="Todas las funciones de MangoPOS: venta sin internet, facturación electrónica e-CF, mesas, cocina, inventario, compras, nómina, contabilidad y franquicias."
+        path="/caracteristicas"
+      />
       <Navbar />
-      <main className="pt-20">
+      <main id="contenido" className="pt-20">
         <section className="py-14 md:py-18 bg-secondary/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl">
@@ -18,7 +25,7 @@ export default function Caracteristicas() {
                 Todos los módulos que puedes activar para operar, controlar y escalar
               </h1>
               <p className="mt-5 text-base font-body leading-relaxed text-muted-foreground max-w-3xl">
-                Aquí concentramos la vista completa del producto. Desde ventas y cocina hasta fiscal, usuarios, sucursales, inventario, fidelización y crédito, cada módulo tiene contexto visual y una página propia.
+                Desde la caja y la cocina hasta la facturación electrónica, el inventario, la nómina y la contabilidad, cada módulo tiene su propia página. Las marcadas como nuevas llegaron con la versión que vende sin internet.
               </p>
             </div>
           </div>
@@ -40,11 +47,16 @@ export default function Caracteristicas() {
                     {group.items.map((feature) => (
                       <article
                         key={feature.slug}
-                        className="overflow-hidden rounded-[28px] border border-border bg-background shadow-[0_18px_45px_-28px_rgba(15,23,42,0.28)]"
+                        className="cv-auto overflow-hidden rounded-[28px] border border-border bg-background shadow-[0_18px_45px_-28px_rgba(15,23,42,0.28)]"
                       >
                         <div className="border-b border-border/80 p-6 sm:p-7">
-                          <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-body font-medium uppercase tracking-wide text-primary">
-                            {feature.category}
+                          <span className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-body font-medium uppercase tracking-wide text-primary">
+                              {feature.category}
+                            </span>
+                            {feature.badge && (
+                              <span className="inline-flex rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">{feature.badge}</span>
+                            )}
                           </span>
                           <h3 className="mt-4 text-2xl font-heading font-bold text-foreground">
                             {feature.title}
@@ -73,12 +85,14 @@ export default function Caracteristicas() {
 
                         <div className="bg-[linear-gradient(180deg,hsl(var(--background))_0%,hsl(var(--secondary))_100%)] p-4 sm:p-5">
                           <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-                            <img
-                              alt={feature.alt}
-                              className="h-auto w-full object-cover"
-                              loading="lazy"
-                              src={feature.image}
-                            />
+                            {feature.image ? (
+                              <Shot alt={feature.alt} className="h-auto w-full object-cover" name={feature.image} sizes="(min-width: 1280px) 600px, 100vw" />
+                            ) : (
+                              <div className="flex min-h-40 flex-col items-center justify-center gap-3 bg-secondary/40 p-8 text-center text-lg font-heading font-semibold text-foreground">
+                                <feature.icon className="h-8 w-8 text-success" aria-hidden="true" />
+                                {feature.shortTitle}
+                              </div>
+                            )}
                           </div>
                         </div>
                       </article>
@@ -100,7 +114,7 @@ export default function Caracteristicas() {
                     MangoPOS no se queda en POS básico
                   </h2>
                   <p className="mt-3 text-sm font-body leading-relaxed text-muted-foreground">
-                    Ya contamos con módulos reales para ventas, cocina, productos, reportes, fiscal, usuarios, inventario, sucursales, fidelización y crédito. La idea es que el negocio pueda empezar ordenado y crecer sin cambiar de plataforma.
+                    Ventas, cocina, facturación electrónica, inventario, compras, producción, nómina, contabilidad y franquicias en una sola plataforma. Empieza ordenado y crece sin cambiar de sistema.
                   </p>
                 </div>
 
@@ -110,8 +124,8 @@ export default function Caracteristicas() {
                     <p className="mt-1 text-sm font-body text-muted-foreground">módulos visibles</p>
                   </div>
                   <div className="rounded-xl border border-border bg-background p-4">
-                    <p className="text-3xl font-heading font-bold text-foreground">{featureGroups.operacion.items.length}</p>
-                    <p className="mt-1 text-sm font-body text-muted-foreground">de operación</p>
+                    <p className="text-3xl font-heading font-bold text-foreground">{features.filter((feature) => feature.badge === "Nuevo").length}</p>
+                    <p className="mt-1 text-sm font-body text-muted-foreground">nuevos</p>
                   </div>
                   <div className="rounded-xl border border-border bg-background p-4">
                     <p className="text-3xl font-heading font-bold text-foreground">{featureGroups.control.items.length}</p>

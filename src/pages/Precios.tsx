@@ -1,12 +1,18 @@
 import Navbar from "@/components/Navbar";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
+import PageMeta from "@/components/PageMeta";
 
 const Precios = () => {
   return (
     <div className="min-h-screen bg-background">
+      <PageMeta
+        title="Precios | MangoPOS"
+        description="Planes de MangoPOS para restaurantes en República Dominicana: Base, Pro y Enterprise, con 14 días gratis."
+        path="/precios"
+      />
       <Navbar />
-      <div className="pt-16">
+      <main id="contenido" className="pt-16">
         <section className="pt-14 pb-4 bg-background">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
@@ -21,7 +27,7 @@ const Precios = () => {
           </div>
         </section>
         <PricingSection mode="full" />
-      </div>
+      </main>
       <Footer />
     </div>
   );
