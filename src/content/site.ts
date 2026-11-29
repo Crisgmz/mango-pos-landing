@@ -8,6 +8,7 @@ export const primaryLinks = {
   privacy: "/privacidad",
   terms: "/terminos",
   paymentPolicy: "/politicas-de-pago",
+  dataDeletion: "/eliminar-datos",
   finalCta: "/#contacto",
   app: appUrl,
 };
@@ -42,6 +43,7 @@ export const footerSections = {
   "Nuestras Políticas": [
     { label: "Términos y Condiciones", href: primaryLinks.terms },
     { label: "Política de Privacidad", href: primaryLinks.privacy },
+    { label: "Eliminar tu cuenta y tus datos", href: primaryLinks.dataDeletion },
     { label: "Políticas de Pago", href: primaryLinks.paymentPolicy },
     { label: "Devoluciones, Reembolsos y Cancelaciones", href: `${primaryLinks.paymentPolicy}#devoluciones` },
     { label: "Seguridad para Transmisión de Datos de Tarjetas", href: `${primaryLinks.paymentPolicy}#seguridad` },

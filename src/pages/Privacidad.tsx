@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import LegalPageLayout from "@/components/LegalPageLayout";
 import { legalMeta } from "@/content/legal";
 
@@ -149,6 +150,7 @@ const Privacidad = () => {
           <li>Pedir copia de cierta información, cuando aplique.</li>
           <li>Gestionar preferencias de comunicaciones comerciales.</li>
         </ul>
+        <p>Para pedir que eliminemos tu cuenta o tus datos, sigue los pasos de <Link className="font-medium text-foreground underline underline-offset-4" to="/eliminar-datos">Eliminar tu cuenta y tus datos</Link>.</p>
       </section>
 
       <section id="seguridad">

@@ -6,6 +6,8 @@ export const legalMeta = {
   termsUpdatedAt: "16 de marzo de 2026",
   paymentPolicyEffectiveDate: "11 de mayo de 2026",
   paymentPolicyUpdatedAt: "11 de mayo de 2026",
+  dataDeletionEffectiveDate: "29 de noviembre de 2026",
+  dataDeletionUpdatedAt: "29 de noviembre de 2026",
   legalEmail: "legal@mangopos.do",
   supportEmail: "soporte@mangopos.do",
   phone: "+1 849-267-8985",
