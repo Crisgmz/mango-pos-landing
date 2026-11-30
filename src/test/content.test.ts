@@ -5,6 +5,7 @@ import { businessTypes } from "@/content/businessTypes";
 import { features, getFeatureBySlug } from "@/content/features";
 import { faqItems, plans } from "@/content/pricing";
 import { getShot, shotNames } from "@/content/shots";
+import { suiteItems, suitePlatforms } from "@/content/suite";
 
 const sitemap = readFileSync(resolve(__dirname, "../../public/sitemap.xml"), "utf8");
 
@@ -35,6 +36,10 @@ describe("contenido del landing", () => {
     }
   });
 
+  it("cada pieza del paquete enlaza a una función que existe", () => {
+    for (const item of suiteItems) expect(getFeatureBySlug(item.slug), item.slug).toBeTruthy();
+  });
+
   it("los textos visibles no usan la raya (guion largo)", () => {
     const texts = [
       ...features.flatMap((feature) => [
@@ -49,6 +54,8 @@ describe("contenido del landing", () => {
       ...faqItems.flatMap((item) => [item.question, item.answer]),
       ...plans.flatMap((plan) => [plan.audience, plan.copy, ...plan.summary, ...plan.details]),
       ...businessTypes.flatMap((type) => [type.label, type.title, type.description, type.alt, ...type.points]),
+      ...suiteItems.flatMap((item) => [item.title, item.text]),
+      suitePlatforms,
     ];
     expect(texts.filter((text) => text.includes("—"))).toEqual([]);
   });

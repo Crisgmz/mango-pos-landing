@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Shot from "@/components/Shot";
-import { getFeatureBySlug, newFeatures, type Feature } from "@/content/features";
+import { getFeatureBySlug, improvedFeatures, newFeatures, type Feature } from "@/content/features";
 
 // Cada tarjeta amplía su captura hacia la parte que importa (zoom y punto de anclaje).
 const tileCrops: { slug: string; zoom: number; origin: string }[] = [
@@ -23,6 +23,12 @@ const tiles = tileCrops.flatMap((crop) => {
 
 const tileSlugs = new Set(tiles.map((tile) => tile.feature.slug));
 const moreNew = newFeatures.filter((feature) => !tileSlugs.has(feature.slug));
+const moreImproved = improvedFeatures.filter((feature) => !tileSlugs.has(feature.slug));
+
+const chipGroups = [
+  { id: "tambien-nuevo", title: "También es nuevo", items: moreNew },
+  { id: "tambien-mejorado", title: "Y llega mejorado", items: moreImproved },
+];
 
 export default function WhatsNewSection() {
   return (
@@ -73,21 +79,23 @@ export default function WhatsNewSection() {
           ))}
         </ul>
 
-        <div className="reveal mt-10 flex flex-wrap items-center justify-center gap-2.5">
-          <h3 id="tambien-nuevo" className="mr-1 font-heading font-semibold text-foreground">También es nuevo</h3>
-          <ul aria-labelledby="tambien-nuevo" className="contents">
-            {moreNew.map((feature) => (
-              <li key={feature.slug}>
-                <Link
-                  to={`/funciones/${feature.slug}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-200 hover:border-foreground hover:bg-secondary active:scale-[0.97]"
-                >
-                  {feature.shortTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {chipGroups.map((group, index) => (
+          <div key={group.id} className={`reveal flex flex-wrap items-center justify-center gap-2.5 ${index === 0 ? "mt-10" : "mt-4"}`}>
+            <h3 id={group.id} className="mr-1 font-heading font-semibold text-foreground">{group.title}</h3>
+            <ul aria-labelledby={group.id} className="contents">
+              {group.items.map((feature) => (
+                <li key={feature.slug}>
+                  <Link
+                    to={`/funciones/${feature.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-200 hover:border-foreground hover:bg-secondary active:scale-[0.97]"
+                  >
+                    {feature.shortTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

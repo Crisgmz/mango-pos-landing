@@ -221,6 +221,7 @@ export const features: Feature[] = [
     image: "combos",
     alt: "Pantalla de combos en MangoPOS",
     icon: Gift,
+    badge: "Mejorado",
     menuGroup: "operacion",
   },
   {
@@ -494,6 +495,7 @@ export const features: Feature[] = [
     highlights: ["Mejora la visibilidad del inventario", "Organiza movimientos entre ubicaciones", "Apoya la revisión de existencias"],
     alt: "Conteos y transferencias de inventario en MangoPOS",
     icon: ArrowLeftRight,
+    badge: "Mejorado",
     menuGroup: "control",
   },
   {
@@ -765,5 +767,6 @@ export const featureGroups = {
 };
 
 export const newFeatures = features.filter((feature) => feature.badge === "Nuevo");
+export const improvedFeatures = features.filter((feature) => feature.badge === "Mejorado");
 
 export const getFeatureBySlug = (slug: string) => features.find((feature) => feature.slug === slug);

@@ -11,6 +11,7 @@ import PlatformHighlights from "@/components/PlatformHighlights";
 import BusinessTypesSection from "@/components/BusinessTypesSection";
 import WhatsNewSection from "@/components/WhatsNewSection";
 import PageMeta from "@/components/PageMeta";
+import SuiteStrip from "@/components/SuiteStrip";
 
 const Index = () => {
   return (
@@ -23,6 +24,7 @@ const Index = () => {
       <Navbar />
       <main id="contenido">
         <HeroSection />
+        <SuiteStrip />
         <PartnersSection />
         <BusinessTypesSection />
         <PlatformHighlights />
