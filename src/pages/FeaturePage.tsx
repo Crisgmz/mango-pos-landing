@@ -1,6 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageMeta from "@/components/PageMeta";
+import Shot from "@/components/Shot";
 import Footer from "@/components/Footer";
 import FinalCTA from "@/components/FinalCTA";
 import { features, getFeatureBySlug } from "@/content/features";
@@ -13,7 +15,8 @@ export default function FeaturePage() {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <main className="pt-28 pb-20">
+        <main id="contenido" className="pt-28 pb-20">
+          <h1 className="sr-only">Función no encontrada</h1>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <p className="text-sm font-body text-muted-foreground">No encontramos esta función.</p>
             <Link className="mt-4 inline-flex items-center gap-2 text-sm font-body font-medium text-primary" to="/">
@@ -33,8 +36,9 @@ export default function FeaturePage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <PageMeta title={`${feature.shortTitle} | MangoPOS`} description={feature.shortDescription} path={`/funciones/${feature.slug}`} />
       <Navbar />
-      <main className="pt-24">
+      <main id="contenido" className="pt-24">
         <section className="py-14 md:py-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link className="inline-flex items-center gap-2 text-sm font-body text-muted-foreground hover:text-foreground" to="/caracteristicas">
@@ -44,8 +48,13 @@ export default function FeaturePage() {
 
             <div className="mt-6 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
               <div>
-                <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-body font-medium uppercase tracking-wide text-primary">
-                  {feature.category}
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-body font-medium uppercase tracking-wide text-primary">
+                    {feature.category}
+                  </span>
+                  {feature.badge && (
+                    <span className="inline-flex rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">{feature.badge}</span>
+                  )}
                 </span>
                 <h1 className="mt-4 text-4xl sm:text-5xl font-heading font-bold text-foreground leading-tight">
                   {feature.title}
@@ -68,7 +77,14 @@ export default function FeaturePage() {
               </div>
 
               <div className="overflow-hidden rounded-[28px] border border-border bg-background shadow-[0_22px_50px_-28px_rgba(15,23,42,0.35)]">
-                <img alt={feature.alt} className="h-auto w-full object-cover" src={feature.image} />
+                {feature.image ? (
+                  <Shot alt={feature.alt} className="h-auto w-full object-cover" name={feature.image} priority sizes="(min-width: 1024px) 55vw, 100vw" />
+                ) : (
+                  <div className="flex min-h-64 flex-col items-center justify-center gap-4 bg-secondary/40 p-8 text-center text-2xl font-heading font-semibold text-foreground">
+                    <feature.icon className="h-10 w-10 text-success" aria-hidden="true" />
+                    {feature.shortTitle}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -93,12 +109,12 @@ export default function FeaturePage() {
               </div>
 
               <div className="rounded-2xl border border-border bg-secondary/35 p-6 sm:p-8">
-                <span className="text-xs font-body font-medium text-primary uppercase tracking-wider">Contexto comercial</span>
+                <span className="text-xs font-body font-medium text-primary uppercase tracking-wider">Una plataforma conectada</span>
                 <h2 className="mt-2 text-2xl font-heading font-bold text-foreground">
-                  Cómo se vende esta capacidad dentro de MangoPOS
+                  Más herramientas para tu operación
                 </h2>
                 <p className="mt-4 text-sm font-body leading-relaxed text-muted-foreground">
-                  Esta función forma parte del enfoque de MangoPOS de centralizar operación, control y crecimiento en una sola plataforma. En la landing sirve para enseñar que el sistema no se queda en POS básico: también cubre cocina, fiscal, inventario, usuarios, sucursales y módulos avanzados según etapa.
+                  Descubre las herramientas que complementan esta función y organiza las diferentes áreas de tu negocio desde el ecosistema MangoPOS. La disponibilidad depende del plan y la configuración.
                 </p>
 
                 {relatedFeatures.length > 0 && (
